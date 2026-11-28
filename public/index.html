@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyBuddy</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    #studyPlanResult {
+      white-space: pre-wrap;
+      line-height: 1.7;
+      background: #ffffff;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      border-left: 5px solid #4f46e5;
+      color: #263238;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="authSection">
+  <div class="auth-container">
+    <h2>Welcome to StudyBuddy</h2>
+    <p>Login or create an account to continue your learning journey.</p>
+
+    <div class="auth-tabs">
+      <button type="button" id="showLoginBtn">Login</button>
+      <button type="button" id="showSignupBtn">Sign Up</button>
+    </div>
+
+    <form id="loginForm">
+      <h3>Student Login</h3>
+
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Enter your email"
+        required
+      >
+
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Enter your password"
+        required
+      >
+
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="signupForm" hidden>
+      <h3>Create Account</h3>
+
+      <input
+        type="text"
+        id="signupName"
+        placeholder="Enter your full name"
+        required
+      >
+
+      <input
+        type="email"
+        id="signupEmail"
+        placeholder="Enter your email"
+        required
+      >
+
+      <input
+        type="password"
+        id="signupPassword"
+        placeholder="Create password (minimum 8 characters)"
+        minlength="8"
+        required
+      >
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p id="authMessage"></p>
+  </div>
+</section>
+
+<div id="appContent" hidden>
+
+<header>
+  <h1>StudyBuddy</h1>
+  <p>Your AI Study Agent</p>
+
+  <h3 id="welcomeUser"></h3>
+
+  <button type="button" id="logoutBtn">Logout</button>
+</header>
+
+<nav class="main-nav">
+  <a href="#dashboard">Dashboard</a>
+  <a href="#studyPlan">Study Plan</a>
+  <a href="#explanation">AI Explanation</a>
+  <a href="#mcqQuiz">MCQ Quiz</a>
+  <a href="#recentActivity">Recent Activity</a>
+  <a href="#about">About</a>
+</nav>
+
+<main>
+
+  <section>
+    <h2>Welcome to StudyBuddy</h2>
+    <p>Plan your study sessions, practice quizzes, and track your progress.</p>
+  </section>
+
+  <!-- Study Dashboard -->
+  <section id="dashboard">
+    <h2>Study Dashboard</h2>
+    <p id="dashboardStatus">Loading dashboard...</p>
+    <p>Track your overall study performance.</p>
+
+    <button type="button" id="loadDashboardBtn">Load Dashboard</button>
+
+    <div id="dashboardResult">
+      <div class="dashboard-cards">
+        <div class="day-card">
+          <h3>Total Quizzes</h3>
+          <p id="totalQuizzes">-</p>
+        </div>
+
+        <div class="day-card">
+          <h3>Average Score</h3>
+          <p id="averageScore">-</p>
+        </div>
+
+        <div class="day-card">
+          <h3>Highest Score</h3>
+          <p id="highestScore">-</p>
+        </div>
+
+        <div class="day-card">
+          <h3>Total Study Hours</h3>
+          <p id="totalStudyHours">-</p>
+        </div>
+
+        <div class="day-card">
+          <h3>Total Study Plans</h3>
+          <p id="totalStudyPlans">-</p>
+        </div>
+
+        <div class="day-card">
+          <h3>Weak Topics</h3>
+          <p id="weakTopics">-</p>
+        </div>
+      </div>
+      <div class="day-card">
+  <h3>AI Weak Topic Improvement Plan</h3>
+
+  <input
+    type="text"
+    id="recommendationTopic"
+    placeholder="Enter weak topic (e.g. Operating System)"
+  >
+
+  <button type="button" id="recommendationBtn">
+    Generate Improvement Plan
+  </button>
+
+  <div id="recommendationResult"></div>
+</div>
+    </div>
+  </section>
+
+  <!-- Daily Progress -->
+  <section id="dailyProgress">
+    <h2>Daily Progress</h2>
+    <p>Check your study performance for today.</p>
+
+    <button type="button" id="loadDailyProgressBtn">Load Daily Progress</button>
+
+    <div class="study-days">
+      <div class="day-card">
+        <h3>Today's Quizzes</h3>
+        <p id="dailyTotalQuizzes">-</p>
+      </div>
+
+      <div class="day-card">
+        <h3>Average Score</h3>
+        <p id="dailyAverageScore">-</p>
+      </div>
+
+      <div class="day-card">
+        <h3>Highest Score</h3>
+        <p id="dailyHighestScore">-</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly Progress -->
+  <section id="weeklyProgress">
+    <h2>Weekly Progress</h2>
+    <p>Track your study performance over the last 7 days.</p>
+
+    <button type="button" id="loadWeeklyProgressBtn">Load Weekly Progress</button>
+
+    <div class="study-days">
+      <div class="day-card">
+        <h3>Total Quizzes</h3>
+        <p id="weeklyTotalQuizzes">-</p>
+      </div>
+
+      <div class="day-card">
+        <h3>Average Score</h3>
+        <p id="weeklyAverageScore">-</p>
+      </div>
+
+      <div class="day-card">
+        <h3>Highest Score</h3>
+        <p id="weeklyHighestScore">-</p>
+      </div>
+
+      <div class="day-card">
+        <h3>Study Days</h3>
+        <p id="weeklyStudyDays">-</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Study Streak -->
+  <section id="studyStreak">
+    <h2>Study Streak</h2>
+    <p>Track your consecutive study days.</p>
+
+    <button type="button" id="loadStreakBtn">Check Study Streak</button>
+
+    <div class="day-card">
+      <h3>Current Study Streak</h3>
+      <p id="currentStreak">-</p>
+      <p>Consecutive days of studying</p>
+    </div>
+  </section>
+
+  <!-- Activity Summary -->
+  <section id="activitySummary">
+    <h2>Activity Summary</h2>
+    <p>View your overall study activity.</p>
+
+    <button type="button" id="loadActivitySummaryBtn">Load Activity Summary</button>
+
+    <div class="study-days">
+      <div class="day-card">
+        <h3>Total Quizzes</h3>
+        <p id="activityTotalQuizzes">-</p>
+      </div>
+
+      <div class="day-card">
+        <h3>Total Study Plans</h3>
+        <p id="activityTotalPlans">-</p>
+      </div>
+
+      <div class="day-card">
+        <h3>Total Study Hours</h3>
+        <p id="activityTotalHours">-</p>
+      </div>
+
+      <div class="day-card">
+        <h3>Active Study Days</h3>
+        <p id="activityStudyDays">-</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Activity -->
+  <section id="recentActivity">
+    <h2>Recent Activity</h2>
+    <p>View your latest 5 quiz attempts.</p>
+
+    <button type="button" id="loadRecentActivityBtn">Load Recent Activity</button>
+
+    <div id="recentActivityResult"></div>
+  </section>
+
+  <!-- Create Study Plan -->
+  <section id="studyPlan">
+    <h2>Create Study Plan</h2>
+
+    <form id="studyPlanForm">
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" name="subject" required>
+
+      <label for="hoursPerDay">Study hours per day</label>
+      <input type="number" id="hoursPerDay" name="hoursPerDay"
+             min="0.5" max="24" step="0.5" required>
+
+      <label for="days">Number of days</label>
+      <input type="number" id="days" name="days"
+             min="1" max="30" required>
+
+      <button type="submit">Generate Study Plan</button>
+    </form>
+  </section>
+
+  <!-- AI Topic Explanation -->
+  <section id="explanation">
+    <h2>AI Topic Explanation</h2>
+
+    <form id="explainForm">
+      <label for="explainTopic">Enter Topic</label>
+      <input
+        type="text"
+        id="explainTopic"
+        placeholder="e.g. Operating System"
+        required
+      >
+
+      <button type="submit">Explain Topic</button>
+    </form>
+
+    <div id="explanationResult"></div>
+  </section>
+
+  <!-- AI MCQ Quiz -->
+  <section id="mcqQuiz">
+    <h2>AI MCQ Quiz</h2>
+    <p>Generate AI-powered multiple-choice questions and test your knowledge.</p>
+
+    <form id="mcqForm">
+      <label for="mcqTopic">Enter Topic</label>
+      <input
+        type="text"
+        id="mcqTopic"
+        placeholder="e.g. Database Management System"
+        required
+      >
+
+      <label for="numberOfQuestions">Number of Questions</label>
+      <input
+        type="number"
+        id="numberOfQuestions"
+        min="1"
+        max="10"
+        value="5"
+        required
+      >
+
+      <button type="submit">Generate MCQs</button>
+    </form>
+
+    <div id="mcqResult"></div>
+  </section>
+
+
+<!-- About StudyBuddy -->
+<section id="about">
+  <h2>About StudyBuddy</h2>
+
+  <p>
+    StudyBuddy is an AI-powered study assistant designed to help
+    students organize their learning, understand difficult topics,
+    practice MCQ quizzes, and monitor academic progress.
+  </p>
+
+  <h3>Our Features</h3>
+
+  <div class="study-days">
+    <div class="day-card">
+      <h3>AI Study Plans</h3>
+      <p>Create personalized study schedules according to your available time.</p>
+    </div>
+
+    <div class="day-card">
+      <h3>AI Topic Explanation</h3>
+      <p>Understand difficult academic topics with AI-generated explanations.</p>
+    </div>
+
+    <div class="day-card">
+      <h3>AI MCQ Quizzes</h3>
+      <p>Practice questions and evaluate your subject knowledge.</p>
+    </div>
+
+    <div class="day-card">
+      <h3>Progress Tracking</h3>
+      <p>Monitor quiz scores, study streaks, and learning activities.</p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Quiz History -->
+  <section id="quizHistory">
+    <h2>Quiz History</h2>
+    <p>View your previous quiz attempts and scores.</p>
+
+    <button type="button" id="loadHistoryBtn">Load Quiz History</button>
+
+    <div id="quizHistoryResult"></div>
+  </section>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <h2>StudyBuddy</h2>
+    <p>Your AI-powered learning companion.</p>
+
+    <div class="footer-links">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#studyPlan">Study Plan</a>
+      <a href="#explanation">AI Explanation</a>
+      <a href="#mcqQuiz">MCQ Quiz</a>
+      <a href="#about">About</a>
+    </div>
+
+    <p class="footer-copy">
+      © 2026 StudyBuddy. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
